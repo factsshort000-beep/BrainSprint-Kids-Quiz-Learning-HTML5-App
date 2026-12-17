@@ -1,0 +1,6 @@
+{
+  "name": "Sky Dash - 500 Levels",
+  "description": "Offline 3-lane arcade endless runner with 500 progressive levels across 10 vibrant biomes, unlockable skins, power-ups, and native AdMob integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
