@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -49,3 +52,14 @@ jobs:
           name: SkyDash-Debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish Direct APK Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk SkyDash.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest SkyDash.apk --clobber
+          else
+            gh release create latest SkyDash.apk --title "Sky Dash APK" --notes "Direct APK download for Sky Dash - 500 Levels"
+          fi
